@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="script.js" defer></script>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <title>ETCH A SKETCH</title>
 </head>
 <body>
@@ -14,17 +17,16 @@
             <h2>Bienvenidos a ETCH a SKETCH</h2>
             <h3>Reglas del Juego:</h3>
             <ol>
-                <li>Para jugar solo pasa el maus por el tabelo</li>
-                <li>Utiliza los botones para configurar el tamaño de cuadricula</li>
-                <li>Inicialmente el color es random!, si quieres cambiar de color utiliza el panel de colores</li>
-                <li>NOTA: Reiniciar vuelve el color a random y deja la cuadricula en 0x0</li>
+                <li class="reglas"><p>Para jugar solo pasa el maus por el tabelo</p></li>
+                <li class="reglas"><p>Utiliza los botones para configurar el tamaño de cuadricula</p></li>
+                <li class="reglas"><p>Inicialmente el color es random!, si quieres cambiar de color utiliza el panel de colores</p></li>
+                <li class="reglas"><p>NOTA: Reiniciar vuelve el color a random y deja la cuadricula limpia.</p></li>
             </ol>
             <div class="btn-confi">
                 <button class="btn rest">Reiniciar</button>
-                <input type="color" id="colorPicker">
-                <button class="btn color">Color</button>
-                <input type="number" placeholder="Introduce el tamaño" class="size-input">
-                <button class="btn size">Ingresar</button>
+                <input type="color" id="colorPicker" class="btn">
+                <input type="range" min="1" max="100" value="16" placeholder="Tamaño" class="size-input btn">
+                <p>Valor: <span id="valorSeleccionado">16</span></p>
             </div>
         </div>
         <div class="container"></div>

@@ -12,13 +12,39 @@ body {
     height: 100vh;
     padding: 20px;
     gap: 20px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    font-family: 'Inter', sans-serif;
+    color: white;
+}
+
+h1 {
+    font-size: 60px;
+}
+
+h2 {
+    font-size: 43px;
+}
+
+h3 {
+    font-size: 40px;
+}
+
+li p{
+    font-size: 25px;
+}
+
+ol {
+    display: flex;
+    gap: 15px;
+    flex-direction: column;
+    flex-wrap: wrap;
 }
 
 .pantalla {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 40px;
+    gap: 60px;
 }
 
 .menu {
@@ -26,7 +52,11 @@ body {
     flex-direction: column;
     gap: 15px;
     align-items: center;
+    justify-content: center;
+    max-width: 650px;
 }
+
+
 
 .container {
     display: flex;
@@ -41,4 +71,79 @@ body {
     border: 1px solid rgb(0, 0, 0);
     flex-grow: 1;
     flex-basis: auto;
+}
+
+/* CONTENEDOR */
+.btn-confi {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 25px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* BOTONES GENERALES */
+.btn {
+    border: none;
+    border-radius: 14px;
+    padding: 8px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    color: white;
+}
+
+/* Hover */
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Active */
+.btn:active {
+    transform: scale(0.95);
+}
+
+input[type="color"].btn {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 44px;
+    overflow: hidden;
+}
+
+
+input[type="range"].btn {
+    -webkit-appearance: none;
+    width: 140px;
+    height: 6px;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.2);
+    padding: 0;
+}
+
+/* thumb */
+input[type="range"].btn::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #06b6d4;
+    cursor: pointer;
+    box-shadow: 0 0 10px #06b6d4;
+    transition: transform 0.2s ease;
+}
+
+input[type="range"].btn::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+#valorSeleccionado {
+    font-weight: bold;
+    font-size: 18px;
+    color: #06b6d4;
 }

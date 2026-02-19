@@ -37,13 +37,10 @@ function setColor(picker = generarColorAleatorio()) {
 let currentColor = null; // null = modo aleatorio
 
 
-const color = document.querySelector(".color")
-const colorPicker = document.getElementById("colorPicker")
-color.addEventListener("click", () => {
-    const picker = colorPicker.value
-    setColor(picker)
-    
-})
+const colorPicker = document.getElementById("colorPicker");
+colorPicker.addEventListener("input", () => {
+    setColor(colorPicker.value);
+});
 
 
 const container = document.querySelector(".container")
@@ -51,19 +48,30 @@ const container = document.querySelector(".container")
 //tamaño boton
 const size = document.querySelector(".size-input")
 const btn = document.querySelector(".size")
-btn.addEventListener("click", () => {
-    let size_grid = size.value
-    clear()
-    createDivs(size_grid)
-})
+const valor = document.querySelector("#valorSeleccionado")
+
+let timeout;
+
+size.addEventListener("input", () => {
+    valor.textContent = size.value;
+
+    clearTimeout(timeout);
+
+    timeout = setTimeout(() => {
+        clear();
+        createDivs(Number(size.value));
+    }, 150); // espera 150ms después de dejar de mover
+});
 
 
 //reinicar boton
 const rest = document.querySelector(".rest")
 rest.addEventListener("click", () => {
     clear()
+    createDivs(Number(size.value));
 })
 
+createDivs(Number(size.value));
 
 
 
